@@ -4,6 +4,7 @@ export async function api(path, { method = "GET", body } = {}) {
   if (r.status === 204) return null;
   const data = await r.json().catch(() => null);
   if (!r.ok) throw data || { detail: r.statusText };
+  if (data === null) throw { detail: "Backend did not return data. It may be waking up, so reload in 30 seconds." };
   return data;
 }
 export const err = (e) => typeof e === "string" ? e : Object.entries(e || {}).map(([k, v]) => `${k === "detail" || k === "non_field_errors" ? "" : k + ": "}${[].concat(v).map(x => typeof x === "object" ? JSON.stringify(x) : x).join(" ")}`).join(" | ") || "Something went wrong";
