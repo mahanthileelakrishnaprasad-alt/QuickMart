@@ -66,3 +66,9 @@ Deploy: backend on Render/Railway + Postgres (`DEBUG=0`, `SECRET_KEY`, `ALLOWED_
 
 ## Known limitations
 Mock payment gateway; client-side cart; image URLs only; no price history; tokens don't expire; matching is name+size based (production: brand/EAN); mock sites run in the same Django process.
+
+## Deployment (Render + Vercel)
+Backend (Render Web Service, root dir `backend`): build `pip install -r requirements.txt -r requirements-postgres.txt && python manage.py migrate && python manage.py seed --no-refresh`; start `gunicorn config.wsgi --workers 2`.
+Env: `SECRET_KEY`, `DEBUG=0`, `ALLOWED_HOSTS=*`, `MOCK_BASE_URL=https://<backend>.onrender.com`, `POSTGRES_*` (Render/Supabase Postgres).
+Then log in as admin on the site and click "Refresh prices".
+Frontend (Vercel, root dir `frontend`, Vite preset): edit `vercel.json` and replace YOUR-BACKEND with the Render URL.
