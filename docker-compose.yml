@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_DB: quickmart, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    environment: {POSTGRES_DB: quickmart, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_HOST: db, ALLOWED_HOSTS: "*"}
+    ports: ["8000:8000"]
+    depends_on: [db]
+volumes: {pgdata: {}}

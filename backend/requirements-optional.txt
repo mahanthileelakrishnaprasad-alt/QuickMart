@@ -1,0 +1,1 @@
+playwright>=1.45   # optional: only for PlaywrightProvider (then run: playwright install chromium)
